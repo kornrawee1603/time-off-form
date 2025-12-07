@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Off Request - Clean Vibrant Theme</title>
+    <style>
+        /* BASE & TYPOGRAPHY */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f8ff; /* Very light blue background */
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px; 
+            color: #212529; 
+        }
+        
+        /* CONTAINER (The main card - White with Subtle Texture) */
+        .container { 
+            background-color: #ffffff; /* Crisp White Card */
+            padding: 50px; 
+            border-radius: 16px; 
+            /* ลวดลาย: Subtle Diagonal Stripe Overlay */
+            background-image: linear-gradient(45deg, rgba(0, 180, 216, 0.03) 25%, transparent 25%, transparent 50%, rgba(0, 180, 216, 0.03) 50%, rgba(0, 180, 216, 0.03) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); 
+            max-width: 700px; 
+            width: 100%; 
+            box-sizing: border-box; 
+            border: 1px solid #e0e0e0;
+        }
+        
+        h1 { 
+            color: #008080; /* Teal/Cyan - Primary Cool Tone */
+            text-align: center; 
+            margin-bottom: 40px; 
+            font-weight: 700; 
+            font-size: 2.4em; 
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid #00b4d8; /* Brighter Blue line */
+            padding-bottom: 15px;
+        }
+
+        /* FIELDSET GROUPING */
+        fieldset {
+            border: 1px solid #d0e0e3; /* Light, cool border */
+            border-radius: 8px;
+            padding: 25px 20px 15px;
+            margin-bottom: 30px;
+        }
+        legend {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #00b4d8; /* Bright Blue Accent */
+            padding: 0 10px;
+        }
+
+        /* INPUTS & SELECTS */
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #495057; 
+            font-size: 0.95em; 
+        }
+        
+        input[type="text"], input[type="email"], input[type="date"], select, textarea { 
+            width: 100%; 
+            padding: 14px; 
+            margin-bottom: 20px; 
+            border: 1px solid #cccccc; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #ffffff;
+            font-size: 1em;
+        }
+        
+        /* Focus State - Vibrant Blue Glow */
+        input:focus, select:focus, textarea:focus { 
+            border-color: #00b4d8; 
+            box-shadow: 0 0 0 2px rgba(0, 180, 216, 0.5); 
+            background-color: #ffffff;
+            outline: none; 
+        }
+
+        /* BUTTON (Cool Tone Button) */
+        button { 
+            background-color: #008080; /* Teal/Cyan Button */
+            color: white; 
+            padding: 16px 20px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 1.15em; 
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.1s; 
+            width: 100%; 
+            letter-spacing: 0.5px;
+        }
+        button:hover { 
+            background-color: #005f5f; /* Darker Teal on hover */
+        }
+        
+        /* MESSAGES */
+        .message { 
+            text-align: center; 
+            margin-top: 25px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            font-size: 1em;
+        }
+        .error { 
+            background-color: #f8d7da; 
+            color: #721c24; 
+            border: 1px solid #f5c6cb; 
+        }
+        .success { 
+            background-color: #d4edda; 
+            color: #155724; 
+            border: 1px solid #c3e6cb; 
+        }
+
+        /* Responsive Layout and Grouping */
+        .date-group { 
+            display: flex; 
+            gap: 20px; 
+        }
+        .date-group > div { 
+            flex: 1; 
+        }
+        
+        @media (max-width: 650px) {
+            .container { padding: 30px 20px; }
+            .date-group { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Time Off Request Submission</h1>
+        <form id="leaveForm">
+            
+            <fieldset>
+                <legend>1. Personal Details</legend>
+                <label for="name">Full Name:</label>
+                <select id="name" name="fullName" required>
+                    <option value="" disabled selected>Select Employee Name</option>
+                    <option value="Brian Wu">Brian Wu</option>
+                    <option value="Carmen">Carmen</option>
+                    <option value="Cathlin">Cathlin</option>
+                    <option value="Christiana">Christiana</option>
+                    <option value="Diego">Diego</option>
+                    <option value="Firehiwot">Firehiwot</option>
+                    <option value="Fatma">Fatma</option>
+                    <option value="Frantz">Frantz</option>
+                    <option value="Gregory">Gregory</option>
+                    <option value="Hamdi">Hamdi</option>
+                    <option value="Tai">Tai</option>
+                    <option value="Jennifer">Jennifer</option>
+                    <option value="Kelly">Kelly</option>
+                    <option value="Lahcen">Lahcen</option>
+                    <option value="Manuel">Manuel</option>
+                    <option value="Mariana">Mariana</option>
+                    <option value="Ming">Ming</option>
+                    <option value="Ren">Ren</option>
+                    <option value="Ricky">Ricky</option>
+                    <option value="Sammy Wu">Sammy Wu</option>
+                    <option value="Stefhanie">Stefhanie</option>
+                </select>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required placeholder="Used for approval notification (e.g., name@restaurant.com)">
+                
+                <label for="position">Position:</label>
+                <input type="text" id="position" name="position" required placeholder="e.g., Head Chef, Server">
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Leave Details</legend>
+                <label for="leaveType">Type of Leave:</label>
+                <select id="leaveType" name="leaveType" required>
+                    <option value="" disabled selected>Select Leave Type</option>
+                    <option value="Vacation Leave">Vacation Leave</option>
+                    <option value="Sick Leave">Sick Leave</option>
+                    <option value="Personal Leave">Personal Leave</option>
+                    <option value="Other (please specify)">Other (please specify)</option>
+                    <option value="Change shift">Change shift</option>
+                    <option value="Change day off">Change day off</option>
+                </select>
+
+                <div class="date-group">
+                    <div>
+                        <label for="startDate">Start Date:</label>
+                        <input type="date" id="startDate" name="startDate" required>
+                    </div>
+                    <div>
+                        <label for="endDate">End Date:</label>
+                        <input type="date" id="endDate" name="endDate" required>
+                    </div>
+                </div>
+
+                <label for="reason">Reason for Leave:</label>
+                <textarea id="reason" name="reason" rows="4" required placeholder="Please provide a detailed reason for your request."></textarea>
+            </fieldset>
+
+            <button type="submit">Submit Request</button>
+            <div id="responseMessage" class="message"></div>
+        </form>
+    </div>
+
+<script>
+    const webAppUrl = 'https://script.google.com/macros/s/AKfycby26hEBe-dqCO2PxOM0mo3WtRzlatoGFkBHXUEo4-MBS5rbqY09ooabS8QAhjEKbzh8mw/exec'; // *** PASTE YOUR WEB APP URL HERE ***
+    const form = document.getElementById('leaveForm');
+    const messageDiv = document.getElementById('responseMessage');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        messageDiv.textContent = 'Submitting request...';
+        messageDiv.className = 'message';
+
+        const formData = new FormData(form);
+        const urlParams = new URLSearchParams(formData);
+
+        fetch(webAppUrl, {
+            method: 'POST',
+            body: urlParams
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok: ' + response.statusText);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.status === 'success') {
+                messageDiv.textContent = '✅ Leave request submitted successfully! Awaiting Manager approval.';
+                messageDiv.className = 'message success';
+                form.reset(); 
+            } else {
+                messageDiv.textContent = `❌ Error: ${data.message}`;
+                messageDiv.className = 'message error';
+            }
+        })
+        .catch(error => {
+            messageDiv.textContent = '❌ Submission failed. Please try again.';
+            messageDiv.className = 'message error';
+            console.error('Submission Error:', error);
+        });
+    });
+</script>
+</body>
+</html>
